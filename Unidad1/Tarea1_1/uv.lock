@@ -590,7 +590,7 @@ wheels = [
 [[package]]
 name = "tarea1-1"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "joblib" },
     { name = "matplotlib" },
