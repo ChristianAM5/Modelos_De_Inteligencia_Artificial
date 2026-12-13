@@ -1,0 +1,10 @@
+# Datos generados o descargados
+data/raw/
+data/processed/
+
+# Modelos entrenados
+models/*.pkl
+models/*.joblib
+
+# Resultados de experimentos
+outputs/
