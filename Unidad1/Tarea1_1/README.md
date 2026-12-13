@@ -100,7 +100,8 @@ Ejecución original (generación, entrenamiento y pruebas): métricas, matriz de
 
 <img src="docs/capturas/02_matriz_confusion.png" width="380">
 
-Métricas en bruto: <img src="docs/capturas/03_metrics.png" width="380">
+Métricas: 
+<img src="docs/capturas/03_metrics.png" width="380">
 
 Verificación desde cero: se borró el repositorio local, se clonó de nuevo y se repitió todo el proceso (instalación con `uv sync`, generación, entrenamiento y pruebas).
 
