@@ -65,3 +65,14 @@ Pruebas: 4 superadas en 7,70 s (capturas en `docs/capturas/`).
 **Lecciones aprendidas**
 - La accuracy sola engaña con clases desbalanceadas; el F1 de la clase fraude es la métrica relevante.
 - El Random Forest detecta ~72 % de los fraudes (recall 0,7241): en un caso real, el resto de fraudes pasarían inadvertidos.
+
+## 2026-12-13 · Paso 4: verificación en clon limpio
+
+**Herramienta: ChatGPT (depuración)**
+- Prueba: borré el repositorio local y lo clonó de nuevo para comprobar que la demo se reproduce desde cero.
+- Error: `uv sync` y `uv run python src/generate_data.py` fallaban con `Failed to build tarea1-1 ... Expected a Python module at: src\tarea1_1\__init__.py`.
+- Por qué no apareció antes: explicación más probable, que el entorno `.venv` original ya existía y los scripts se ejecutaban directamente. Solo al sincronizar desde cero `uv` intentó construir el proyecto como paquete Python.
+- Prompt: pegué el error completo a ChatGPT.
+- Resultado: diagnosticó que `uv` trataba el proyecto como un paquete instalable y recomendó añadir `[tool.uv]` con `package = false` en `pyproject.toml`, sin crear `__init__.py` ni reestructurar nada.
+- Corrección: apliqué el cambio, volví a clonar y todo funcionó (`uv sync`, generación de datos, entrenamiento y 4 pruebas superadas en 7,16 s). Capturas en `docs/capturas/04_clon_limpio.png` y `05_clon_limpio.png`.
+- Lección: probar en un clon limpio detecta fallos de reproducibilidad que un entorno ya montado oculta. Ni la IA ni las pruebas unitarias lo habían detectado.
